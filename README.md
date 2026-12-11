@@ -8,7 +8,7 @@
 
 ## 🚀 Быстрый старт (Windows 10/11)
 
-1. Скачайте **`AntigravityEasyPatch-v1.5.7.exe`** из [Releases](https://github.com/LowiKLive/AntigravityEasyPatch/releases).
+1. Скачайте **последнюю версию** `AntigravityEasyPatch-vX.Y.Z.exe` из [Releases](https://github.com/LowiKLive/AntigravityEasyPatch/releases).
 2. Запустите (двойной клик). SmartScreen может предупредить о неподписанной программе — «Подробнее → Выполнить в любом случае».
 3. При первом запуске патчер может попросить UAC, чтобы добавить свою папку в исключения Microsoft Defender — это защита от ложного карантина (подробнее ниже).
 4. Нажмите **«Пропатчить»** (при необходимости закройте Antigravity — патчер сделает это сам).
@@ -117,6 +117,8 @@ SUBSCRIPTION_REQUIRED (#3501)
 
 ## ⌨️ CLI (для скриптов и автоматизации)
 
+В примерах CLI-файл называется `agpatch.exe`; в релизах он лежит как `agpatch-vX.Y.Z.exe` — можно переименовать или подставить своё имя.
+
 ```text
 agpatch.exe status                    версия, патч, автопатч, DNS и мост
 agpatch.exe apply                     проверить обновление и применить патч
@@ -153,10 +155,10 @@ agpatch.exe shortcut [--location] [--export-vbs DIR]  создать ярлык 
 
 Оконная onefile-сборка PyInstaller без цифровой подписи иногда попадает под ML-эвристику Windows Defender (`Trojan:Win32/Bearfoos.B!ml`). Это ложное срабатывание: программа не скачивает и не запускает чужой код, но по поведению патчит бинарь, правит `hosts` и поднимает локальный SOCKS5-мост. Консольная сборка `agpatch.exe` при этом обычно не детектируется.
 
-Что сделано в 1.4.5:
+Что уже сделано против ложных срабатываний:
 
-- UPX отключён (`upx=False`), в оба exe встроен version-resource (CompanyName, ProductName, FileVersion 1.4.5.0);
-- SHA-256 публикуются ниже и в release notes — сверяйте перед запуском;
+- UPX отключён (`upx=False`), в оба exe встроены version-resource (CompanyName, ProductName, FileVersion) и manifest;
+- SHA-256 обеих сборок публикуются в ассетах релиза (`SHA256SUMS-vX.Y.Z.txt`) и в release notes — сверяйте перед запуском;
 - если антивирус удалил оконный exe, VBS-ярлык пишет строку в `%LOCALAPPDATA%\AntigravityEasyPatch\shortcut.log` и один раз показывает предупреждение, а не откатывается молча на старую версию.
 
 ### Автоматическое исключение папки
@@ -170,10 +172,10 @@ agpatch.exe shortcut [--location] [--export-vbs DIR]  создать ярлык 
 - Ручные команды:
 
   ```text
-  agpatch-v1.5.7.exe defender-status
-  agpatch-v1.5.7.exe defender-exclude
-  agpatch-v1.5.7.exe defender-exclude --folder "D:\Tools\AntigravityEasyPatch"
-  agpatch-v1.5.7.exe defender-exclude --remove
+  agpatch.exe defender-status
+  agpatch.exe defender-exclude
+  agpatch.exe defender-exclude --folder "D:\Tools\AntigravityEasyPatch"
+  agpatch.exe defender-exclude --remove
   ```
 
 - Tamper Protection или сторонний антивирус могут запретить изменение. Тогда добавьте папку вручную: Windows Security → Virus & threat protection → Manage settings → Exclusions → Add folder. `defender-status` покажет, включён ли Defender, Tamper Protection и исключена ли папка.
@@ -183,15 +185,20 @@ agpatch.exe shortcut [--location] [--export-vbs DIR]  создать ярлык 
 Если Defender изолировал файл:
 
 1. Windows Security → **Virus & threat protection** → **Protection history** → у файла **Actions** → **Restore** и **Allow**.
-2. Выполните `agpatch-v1.5.7.exe defender-exclude` (или нажмите кнопку в GUI). Если UAC отменён — добавьте папку в **Exclusions** вручную.
+2. Выполните `agpatch.exe defender-exclude` через CLI (или нажмите кнопку в GUI). Если UAC отменён — добавьте папку в **Exclusions** вручную.
 3. Отправьте файл как false positive в Microsoft: <https://www.microsoft.com/en-us/wdsi/filesubmission>. Готовый текст заявления — в [`docs/ANTIVIRUS_FP.md`](docs/ANTIVIRUS_FP.md).
 
-Цифровая подпись Authenticode не добавлена: для неё нужен личный code-signing сертификат, которого у проекта нет. Это единственный способ полностью убрать такие ложные срабатывания и предупреждения SmartScreen.
+Цифровая подпись Authenticode пока не добавлена: для неё нужен code-signing сертификат. Планируется подпись через SignPath (бесплатно для open-source) — см. [`docs/SIGNING.md`](docs/SIGNING.md). Это единственный способ полностью убрать такие ложные срабатывания и предупреждения SmartScreen.
 
-| Файл v1.5.7 | Размер | SHA-256 |
-|---|---:|---|
-| `AntigravityEasyPatch-v1.5.7.exe` | 16 668 755 | `7E328FA3BB4A2E14072BBB79D5DD352B9E4E5F71D91EF2B74AFDCF29D4985BF8` |
-| `agpatch-v1.5.7.exe` | 16 672 906 | `90A1C6EA2A9218BBCEA2F750E834242843B8536AEB2496DEBBCCE5E78F6313F7` |
+Актуальные SHA-256 не дублируются здесь вручную: для каждой версии они лежат в ассетах
+GitHub Releases (`SHA256SUMS-vX.Y.Z.txt`) и в описании релиза. Сверка скачанного файла:
+
+```powershell
+Get-FileHash .\AntigravityEasyPatch-vX.Y.Z.exe -Algorithm SHA256
+Get-FileHash .\agpatch-vX.Y.Z.exe -Algorithm SHA256
+```
+
+Если хеш не совпадает с релизом — файл повреждён или подменён, не запускайте его.
 
 ## 💛 Автор и поддержка
 
@@ -231,6 +238,8 @@ py -m PyInstaller agpatch.spec
 **Антивирус ругается?** Это ложное срабатывание ML-эвристики на неподписанный PyInstaller-onefile (типично для байт-патчеров). Сверьте SHA-256 с релизом и действуйте по разделу «Антивирус и ложные срабатывания» выше; код полностью открыт — можно собрать exe самому из исходников.
 
 **Почему Antigravity сама вошла в мой Google-аккаунт?** Вход хранится **самим приложением** (OAuth с `access_type=offline` в `%APPDATA%\Antigravity`), приложение восстанавливает его при запуске. Патчер аккаунты не внедряет и не читает токены — у каждого пользователя будет свой вход (или его отсутствие).
+
+А Readme мне каждый раз лень изменять, по этому все версии я подписал как vX.Y.Z (в командах заменяйте их на цифры своей версии).
 
 ---
 
