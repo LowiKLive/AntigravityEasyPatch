@@ -1,0 +1,2 @@
+"""antigravity-easy-patch package."""
+__version__ = "1.5.7"

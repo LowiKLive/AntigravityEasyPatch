@@ -1,0 +1,613 @@
+{
+  "native": {
+    "gemini.google.com": [],
+    "generativelanguage.googleapis.com": [],
+    "cloudcode-pa.googleapis.com": [],
+    "aistudio.google.com": []
+  },
+  "results": [
+    {
+      "name": "w.quic.best",
+      "host": "w.quic.best",
+      "transports": {
+        "udp4": {
+          "ok": true,
+          "answers": [
+            "201.58.191.60"
+          ],
+          "ms": 71,
+          "error": ""
+        },
+        "dot": {
+          "ok": true,
+          "answers": [
+            "201.58.191.60"
+          ],
+          "ms": 374,
+          "error": ""
+        },
+        "doh": {
+          "ok": true,
+          "answers": [
+            "201.58.191.60"
+          ],
+          "ms": 368,
+          "error": ""
+        }
+      },
+      "substituted": {
+        "udp4": [
+          "201.58.191.60"
+        ],
+        "dot": [
+          "201.58.191.60"
+        ],
+        "doh": [
+          "201.58.191.60"
+        ]
+      },
+      "proxy_ok": {
+        "201.58.191.60": false
+      },
+      "gemini": {},
+      "working": false,
+      "note": ""
+    },
+    {
+      "name": "Geodema DNS",
+      "host": "dns.geodema.love",
+      "transports": {
+        "udp4": {
+          "ok": true,
+          "answers": [
+            "142.251.150.2",
+            "142.251.151.2",
+            "142.251.152.2",
+            "142.251.153.2",
+            "142.251.154.2",
+            "142.251.155.2",
+            "142.251.156.2",
+            "142.251.157.2"
+          ],
+          "ms": 127,
+          "error": ""
+        },
+        "dot": {
+          "ok": true,
+          "answers": [
+            "142.251.150.2",
+            "142.251.151.2",
+            "142.251.152.2",
+            "142.251.153.2",
+            "142.251.154.2",
+            "142.251.155.2",
+            "142.251.156.2",
+            "142.251.157.2"
+          ],
+          "ms": 556,
+          "error": ""
+        },
+        "doh": {
+          "ok": true,
+          "answers": [
+            "142.251.150.2",
+            "142.251.151.2",
+            "142.251.152.2",
+            "142.251.153.2",
+            "142.251.154.2",
+            "142.251.155.2",
+            "142.251.156.2",
+            "142.251.157.2"
+          ],
+          "ms": 279,
+          "error": ""
+        }
+      },
+      "substituted": {
+        "udp4": [
+          "142.251.150.2",
+          "142.251.151.2",
+          "142.251.152.2",
+          "142.251.153.2",
+          "142.251.154.2",
+          "142.251.155.2",
+          "142.251.156.2",
+          "142.251.157.2"
+        ],
+        "dot": [
+          "142.251.150.2",
+          "142.251.151.2",
+          "142.251.152.2",
+          "142.251.153.2",
+          "142.251.154.2",
+          "142.251.155.2",
+          "142.251.156.2",
+          "142.251.157.2"
+        ],
+        "doh": [
+          "142.251.150.2",
+          "142.251.151.2",
+          "142.251.152.2",
+          "142.251.153.2",
+          "142.251.154.2",
+          "142.251.155.2",
+          "142.251.156.2",
+          "142.251.157.2"
+        ]
+      },
+      "proxy_ok": {
+        "142.251.150.2": true,
+        "142.251.151.2": true,
+        "142.251.152.2": true,
+        "142.251.153.2": true,
+        "142.251.154.2": true,
+        "142.251.155.2": true,
+        "142.251.156.2": true,
+        "142.251.157.2": true
+      },
+      "gemini": {
+        "142.251.150.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.151.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.152.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.153.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.154.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.155.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.156.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.157.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        }
+      },
+      "working": true,
+      "note": ""
+    },
+    {
+      "name": "Semqka DNS",
+      "host": "dns.semqka.xyz",
+      "transports": {
+        "udp4": {
+          "ok": false,
+          "answers": [],
+          "ms": 4003,
+          "error": "31.77.59.46: timed out"
+        },
+        "dot": {
+          "ok": false,
+          "answers": [],
+          "ms": 1248,
+          "error": "31.77.59.46: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение"
+        },
+        "doh": {
+          "ok": false,
+          "answers": [],
+          "ms": 10318,
+          "error": "DoH: timed out"
+        }
+      },
+      "substituted": {},
+      "proxy_ok": {},
+      "gemini": {},
+      "working": false,
+      "note": ""
+    },
+    {
+      "name": "Wlrus DNS",
+      "host": "dns.wlrus.cfd",
+      "transports": {
+        "udp4": {
+          "ok": true,
+          "answers": [
+            "191.217.212.16"
+          ],
+          "ms": 19,
+          "error": ""
+        },
+        "dot": {
+          "ok": true,
+          "answers": [
+            "191.217.212.16"
+          ],
+          "ms": 166,
+          "error": ""
+        },
+        "doh": {
+          "ok": true,
+          "answers": [
+            "191.217.212.16"
+          ],
+          "ms": 98,
+          "error": ""
+        }
+      },
+      "substituted": {
+        "udp4": [
+          "191.217.212.16"
+        ],
+        "dot": [
+          "191.217.212.16"
+        ],
+        "doh": [
+          "191.217.212.16"
+        ]
+      },
+      "proxy_ok": {
+        "191.217.212.16": false
+      },
+      "gemini": {},
+      "working": false,
+      "note": ""
+    },
+    {
+      "name": "Geohide",
+      "host": "geohide.ru",
+      "transports": {
+        "udp4": {
+          "ok": true,
+          "answers": [
+            "159.194.200.33",
+            "193.233.112.67",
+            "193.233.112.68",
+            "193.233.112.88"
+          ],
+          "ms": 8075,
+          "error": ""
+        },
+        "dot": {
+          "ok": true,
+          "answers": [
+            "159.194.200.33",
+            "193.233.112.67",
+            "193.233.112.68",
+            "193.233.112.88"
+          ],
+          "ms": 13531,
+          "error": ""
+        },
+        "doh": {
+          "ok": true,
+          "answers": [
+            "159.194.200.33",
+            "193.233.112.67",
+            "193.233.112.68",
+            "193.233.112.88"
+          ],
+          "ms": 61744,
+          "error": ""
+        }
+      },
+      "substituted": {
+        "udp4": [
+          "159.194.200.33",
+          "193.233.112.67",
+          "193.233.112.68",
+          "193.233.112.88"
+        ],
+        "dot": [
+          "159.194.200.33",
+          "193.233.112.67",
+          "193.233.112.68",
+          "193.233.112.88"
+        ],
+        "doh": [
+          "159.194.200.33",
+          "193.233.112.67",
+          "193.233.112.68",
+          "193.233.112.88"
+        ]
+      },
+      "proxy_ok": {
+        "159.194.200.33": false,
+        "193.233.112.67": false,
+        "193.233.112.68": false,
+        "193.233.112.88": false
+      },
+      "gemini": {},
+      "working": false,
+      "note": ""
+    },
+    {
+      "name": "Comss.one DNS",
+      "host": "dns.comss.one",
+      "transports": {
+        "udp4": {
+          "ok": true,
+          "answers": [
+            "142.251.150.2",
+            "142.251.153.2",
+            "142.251.155.2",
+            "142.251.157.2"
+          ],
+          "ms": 8011,
+          "error": ""
+        },
+        "udp6": {
+          "ok": false,
+          "answers": [],
+          "ms": 0,
+          "error": "2a03:6f00:a::3f24: [WinError 10051] Сделана попытка выполнить операцию на сокете при отключенной сети"
+        },
+        "dot": {
+          "ok": true,
+          "answers": [
+            "142.251.150.2",
+            "142.251.153.2",
+            "142.251.155.2",
+            "142.251.157.2"
+          ],
+          "ms": 7210,
+          "error": ""
+        },
+        "doh": {
+          "ok": true,
+          "answers": [
+            "142.251.150.2",
+            "142.251.153.2",
+            "142.251.155.2",
+            "142.251.157.2"
+          ],
+          "ms": 115,
+          "error": ""
+        }
+      },
+      "substituted": {
+        "udp4": [
+          "142.251.150.2",
+          "142.251.153.2",
+          "142.251.155.2",
+          "142.251.157.2"
+        ],
+        "dot": [
+          "142.251.150.2",
+          "142.251.153.2",
+          "142.251.155.2",
+          "142.251.157.2"
+        ],
+        "doh": [
+          "142.251.150.2",
+          "142.251.153.2",
+          "142.251.155.2",
+          "142.251.157.2"
+        ]
+      },
+      "proxy_ok": {
+        "142.251.150.2": true,
+        "142.251.153.2": true,
+        "142.251.155.2": true,
+        "142.251.157.2": true
+      },
+      "gemini": {
+        "142.251.150.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.153.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.155.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        },
+        "142.251.157.2": {
+          "web": {
+            "ok": true,
+            "status": 200,
+            "blocked": false,
+            "note": "ok"
+          },
+          "api": {
+            "ok": true,
+            "status": 403,
+            "blocked": false,
+            "note": "region ok (auth required)"
+          }
+        }
+      },
+      "working": true,
+      "note": ""
+    },
+    {
+      "name": "Malw.link",
+      "host": "dns.malw.link",
+      "transports": {
+        "udp4": {
+          "ok": false,
+          "answers": [],
+          "ms": 0,
+          "error": "нет IPv4-адресов"
+        },
+        "dot": {
+          "ok": true,
+          "answers": [
+            "48.102.233.174"
+          ],
+          "ms": 256,
+          "error": ""
+        },
+        "doh": {
+          "ok": false,
+          "answers": [],
+          "ms": 183,
+          "error": "DoH: truncated name"
+        }
+      },
+      "substituted": {
+        "dot": [
+          "48.102.233.174"
+        ]
+      },
+      "proxy_ok": {
+        "48.102.233.174": false
+      },
+      "gemini": {},
+      "working": false,
+      "note": ""
+    },
+    {
+      "name": "DNS AI",
+      "host": "dns.dns-ai.ru",
+      "transports": {
+        "udp4": {
+          "ok": false,
+          "answers": [],
+          "ms": 8023,
+          "error": "192.144.59.14: timed out"
+        },
+        "udp6": {
+          "ok": false,
+          "answers": [],
+          "ms": 0,
+          "error": "2a0d:8480:0:67c::14: [WinError 10051] Сделана попытка выполнить операцию на сокете при отключенной сети"
+        },
+        "dot": {
+          "ok": false,
+          "answers": [],
+          "ms": 7199,
+          "error": "192.144.59.14: timed out"
+        },
+        "doh": {
+          "ok": false,
+          "answers": [],
+          "ms": 17326,
+          "error": "DoH: truncated name"
+        }
+      },
+      "substituted": {},
+      "proxy_ok": {},
+      "gemini": {},
+      "working": false,
+      "note": ""
+    }
+  ]
+}
