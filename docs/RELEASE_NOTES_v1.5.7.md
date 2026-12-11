@@ -6,7 +6,7 @@ regional gate ("Sorry, this account is ineligible to use Antigravity" /
 Full Russian/English UI, built-in SOCKS5 fallbacks, DNS bypass, auto-patch via
 the "Antigravity (RF)" shortcut, Defender opt-in support, live light/dark theme.
 
-**Repository:** https://github.com/LowiLive/AntigravityEasyPatch
+**Repository:** https://github.com/LowiKLive/AntigravityEasyPatch
 **Author:** LowiK — https://lowik.watch · https://t.me/LowiK_Live
 
 ## Download / Установка

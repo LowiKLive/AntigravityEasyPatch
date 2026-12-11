@@ -8,7 +8,7 @@
 
 ## 🚀 Быстрый старт (Windows 10/11)
 
-1. Скачайте **`AntigravityEasyPatch-v1.5.7.exe`** из [Releases](https://github.com/LowiLive/AntigravityEasyPatch/releases).
+1. Скачайте **`AntigravityEasyPatch-v1.5.7.exe`** из [Releases](https://github.com/LowiKLive/AntigravityEasyPatch/releases).
 2. Запустите (двойной клик). SmartScreen может предупредить о неподписанной программе — «Подробнее → Выполнить в любом случае».
 3. При первом запуске патчер может попросить UAC, чтобы добавить свою папку в исключения Microsoft Defender — это защита от ложного карантина (подробнее ниже).
 4. Нажмите **«Пропатчить»** (при необходимости закройте Antigravity — патчер сделает это сам).
@@ -220,7 +220,7 @@ agpatch.exe shortcut [--location] [--export-vbs DIR]  создать ярлык 
 
 ## 💛 Автор и поддержка
 
-- **Исходный код и релизы:** [github.com/LowiLive/AntigravityEasyPatch](https://github.com/LowiLive/AntigravityEasyPatch)
+- **Исходный код и релизы:** [github.com/LowiKLive/AntigravityEasyPatch](https://github.com/LowiKLive/AntigravityEasyPatch)
 - **Сайт:** [lowik.watch](https://lowik.watch) · [tools.lowik.watch](https://tools.lowik.watch) · [proxy.lowik.watch](https://proxy.lowik.watch)
 - **Telegram:** канал [@LowiK_Live](https://t.me/LowiK_Live) · чат [@LowiKLiveChat](https://t.me/LowiKLiveChat) · форум [@LowiKForum](https://t.me/LowiKForum)
 - **YouTube:** [@LowiKLive](https://www.youtube.com/@LowiKLive)

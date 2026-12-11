@@ -1,6 +1,6 @@
 # Загрузка проекта на GitHub через браузер (пошагово)
 
-Репозиторий: `LowiLive/AntigravityEasyPatch` (Public).
+Репозиторий: `LowiKLive/AntigravityEasyPatch` (Public).
 Локальные папки:
 - исходники: `C:\Users\LowiK\Documents\antigravity-easy-patch`
 - готовые файлы релиза: `C:\Users\LowiK\Documents\antigravity-easy-patch-releases`
@@ -9,7 +9,7 @@
 
 | Поле | Значение |
 |---|---|
-| Owner / name | `LowiLive / AntigravityEasyPatch` |
+| Owner / name | `LowiKLive / AntigravityEasyPatch` |
 | Description | `Портативный патчер региональной блокировки Google Antigravity для Windows: один exe, патч ядра, DNS-обход, встроенные SOCKS5, автопатч через ярлык, полный ru/en, светлая/тёмная тема. MIT.` |
 | Visibility | Public |
 | Add README | **Off** |
