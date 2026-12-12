@@ -2,7 +2,7 @@
 
 This file accompanies `LICENSE` (MIT, including the MIT attribution for
 `vezlin1/antigravity-bypass-russia`). It lists the other components and data
-sources used by **antigravity-easy-patch** v1.5.7.
+sources used by **antigravity-easy-patch** v1.5.8.
 
 ## Code / build dependencies
 

@@ -88,3 +88,11 @@
 - CLI exe: `agpatch-v1.5.7.exe`, 16 672 906 B, SHA-256 `90A1C6EA2A9218BBCEA2F750E834242843B8536AEB2496DEBBCCE5E78F6313F7`
 - VBS: `launch-antigravity-rf.vbs`, 5776 B.
 - Проверено: темы применены программно (меню, лог, диалоги), язык/тема вместе переключаются, --version → 1.5.7.
+
+## Релиз 1.5.8
+
+- GUI exe: `AntigravityEasyPatch-v1.5.8.exe`, 16 690 371 B, SHA-256 `D4030C6E4FA78A8C0B56DB74A9E886D11711C3CAD7DB439C94D33BA50947CEBA`
+- CLI exe: `agpatch-v1.5.8.exe`, 16 695 056 B, SHA-256 `0EDDFA384EDD5010748453156F4AEE15B02083A73ECE0A891A8B63C9FDC6EF26`
+- VBS: `launch-antigravity-rf.vbs`, 5776 B (без изменений).
+- Проверено: --version → 1.5.8; compat-status/import на бэкапе 2.38.0; автоподмена на тестовой копии 2.40 → compat-patched; сборка без подписи, хеши сверены с ассетами.
+- В релизных заметках: контур кнопок + фича совместимости 2.40+ (подмена ядра на 2.38).

@@ -27,17 +27,17 @@
 Из сертификата в хранилище:
 ```powershell
 signtool sign /n "LowiK" /tr http://timestamp.digicert.com /td sha256 /fd sha256 `
-  AntigravityEasyPatch-v1.5.7.exe
+  AntigravityEasyPatch-v1.5.8.exe
 signtool sign /n "LowiK" /tr http://timestamp.digicert.com /td sha256 /fd sha256 `
-  agpatch-v1.5.7.exe
-signtool verify /pa /v AntigravityEasyPatch-v1.5.7.exe
+  agpatch-v1.5.8.exe
+signtool verify /pa /v AntigravityEasyPatch-v1.5.8.exe
 ```
 
 Из PFX-файла:
 ```powershell
 signtool sign /f "C:\certs\lowik.pfx" /p "ПАРОЛЬ" `
   /tr http://timestamp.digicert.com /td sha256 /fd sha256 `
-  AntigravityEasyPatch-v1.5.7.exe
+  AntigravityEasyPatch-v1.5.8.exe
 ```
 
 `/tr` — обязательная временная метка (иначе подпись «умрёт» вместе с сертификатом).
@@ -46,8 +46,8 @@ signtool sign /f "C:\certs\lowik.pfx" /p "ПАРОЛЬ" `
 
 Подпись **меняет SHA-256 файла**. Нужно:
 1. пересчитать хеши;
-2. обновить таблицу в `README.md` и `docs/RELEASE_NOTES_v1.5.7.md`;
-3. заново создать `SHA256SUMS-v1.5.7.txt`;
+2. обновить таблицу в `docs/RELEASE_NOTES_v1.5.8.md`;
+3. заново создать `SHA256SUMS-v1.5.8.txt`;
 4. заменить exe в GitHub Release (удалить старые ассеты и залить подписанные);
 5. повторить публикацию/апелляцию в антивирусные порталы.
 

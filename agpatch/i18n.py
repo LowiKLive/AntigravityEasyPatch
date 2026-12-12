@@ -40,6 +40,10 @@ CATALOGS = {
         "gui.btn.defender": "Defender: исключить папку",
         "gui.btn.defender_status": "Defender: статус",
         "gui.cb.defender_auto": "Авто-исключение Defender (opt-in)",
+        "gui.btn.compat_import": "Импорт ядра 2.38…",
+        "gui.btn.compat_status": "Совместимость 2.38",
+        "gui.file.exe": "Исполняемые файлы",
+        "gui.file.all": "Все файлы",
         "gui.status.no_install": "Antigravity не найдена на этом ПК",
         "gui.head.desc1": (
             "Снимает региональную блокировку Google Antigravity в РФ. "
@@ -101,6 +105,10 @@ CATALOGS = {
         "gui.btn.defender": "Defender: exclude folder",
         "gui.btn.defender_status": "Defender: status",
         "gui.cb.defender_auto": "Auto-exclude Defender (opt-in)",
+        "gui.btn.compat_import": "Import 2.38 core…",
+        "gui.btn.compat_status": "2.38 compatibility",
+        "gui.file.exe": "Executable files",
+        "gui.file.all": "All files",
         "gui.status.no_install": "Antigravity not found on this PC",
         "gui.head.desc1": (
             "Removes the Google Antigravity regional block in Russia. "

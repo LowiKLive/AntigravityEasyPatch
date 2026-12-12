@@ -6,7 +6,7 @@ import queue
 import threading
 import tkinter as tk
 import webbrowser
-from tkinter import messagebox, scrolledtext, simpledialog, ttk
+from tkinter import filedialog, messagebox, scrolledtext, simpledialog, ttk
 
 from . import __version__, cli, core, defender, dnsstore, i18n, netcfg, proxies, proxybridge, settings
 from .i18n import tr
@@ -20,12 +20,12 @@ THEME_COLORS = {
     "dark": {
         "bg": "#1e1e1e", "fg": "#e6e6e6", "field": "#2b2b2b", "select": "#3d5a80",
         "menu_bg": "#252525", "menu_fg": "#e6e6e6", "muted": "#9a9a9a",
-        "ok": "#7ee787", "warn": "#ffd479", "bad": "#ff8a8a",
+        "border": "#5c6b80", "ok": "#7ee787", "warn": "#ffd479", "bad": "#ff8a8a",
     },
     "light": {
         "bg": "#f0f0f0", "fg": "#000000", "field": "#ffffff", "select": "#cce4ff",
         "menu_bg": "#ffffff", "menu_fg": "#000000", "muted": "#555555",
-        "ok": "#080", "warn": "#a80", "bad": "#a00",
+        "border": "#8b98ad", "ok": "#080", "warn": "#a80", "bad": "#a00",
     },
 }
 THEME_KEYS = (("auto", "gui.theme.system"), ("dark", "gui.theme.dark"),
@@ -88,8 +88,14 @@ def apply_theme(widget, theme: str):
         for cls in ("TButton", "TLabel", "TFrame", "TLabelframe", "TLabelframe.Label",
                     "TCheckbutton", "TRadiobutton", "TNotebook", "TNotebook.Tab"):
             style.configure(cls, background=colors["bg"], foreground=colors["fg"])
+        # A thin outline keeps buttons visible against the window background.
+        style.configure("TButton", borderwidth=1, relief="solid",
+                        bordercolor=colors["border"], lightcolor=colors["border"],
+                        darkcolor=colors["border"], focuscolor=colors["select"])
         style.map("TButton", background=[("disabled", colors["bg"]),
-                                         ("active", colors["field"])])
+                                         ("active", colors["field"])],
+                  bordercolor=[("active", colors["select"]),
+                               ("disabled", colors["bg"])])
         style.configure("TEntry", fieldbackground=colors["field"],
                         foreground=colors["fg"], insertcolor=colors["fg"])
         style.configure("TCombobox", fieldbackground=colors["field"],
@@ -482,6 +488,13 @@ class App:
         )
         self.cb_defender_auto.pack(side="left")
 
+        row5 = ttk.Frame(root, padding=(10, 0))
+        row5.pack(fill="x")
+        self.b_compat_import = ttk.Button(row5, text=i18n.t("gui.btn.compat_import"), command=self.do_compat_import)
+        self.b_compat_import.pack(side="left", padx=(0, 6))
+        self.b_compat_status = ttk.Button(row5, text=i18n.t("gui.btn.compat_status"), command=self.do_compat_status)
+        self.b_compat_status.pack(side="left")
+
         self._i18n_widgets = [
             (self.b_apply, "gui.btn.patch"),
             (self.b_shortcut_desktop, "gui.btn.shortcut_desktop"),
@@ -502,6 +515,8 @@ class App:
             (self.b_defender, "gui.btn.defender"),
             (self.b_defender_status, "gui.btn.defender_status"),
             (self.cb_defender_auto, "gui.cb.defender_auto"),
+            (self.b_compat_import, "gui.btn.compat_import"),
+            (self.b_compat_status, "gui.btn.compat_status"),
             (self.lbl_desc1, "gui.head.desc1"),
             (self.lbl_desc2, "gui.head.desc2"),
         ]
@@ -558,7 +573,7 @@ class App:
                        self.b_diag, self.b_region, self.b_proxy, self.b_dnstest, self.b_author,
                        self.b_proxy_stop, self.b_proxy_import, self.b_proxy_temp,
                        self.b_dns_srv, self.b_defender, self.b_defender_status,
-                       self.b_vpn_only):
+                       self.b_vpn_only, self.b_compat_import, self.b_compat_status):
             button.configure(state="normal" if enabled else "disabled")
 
     def _run(self, fn, *args, **kwargs):
@@ -771,6 +786,19 @@ class App:
     def do_rollback(self):
         self._run(cli.cmd_rollback, argparse_ns())
 
+    def do_compat_import(self):
+        path = filedialog.askopenfilename(
+            parent=self.root,
+            title=i18n.t("gui.btn.compat_import"),
+            filetypes=[(i18n.t("gui.file.exe"), "*.exe"), (i18n.t("gui.file.all"), "*.*")],
+        )
+        if not path:
+            return
+        self._run(cli.cmd_compat_import, argparse_ns(path=path))
+
+    def do_compat_status(self):
+        self._run(cli.cmd_compat_status, argparse_ns())
+
     def do_shortcut(self, location="both"):
         self._run(cli.cmd_shortcut, argparse_ns(location=location))
 
@@ -819,7 +847,7 @@ def argparse_ns(**kw):
         bridge=False, quick=False, upstream="", port=0, watch="",
         type="", value="", host="", bootstrap="", frontend=False, location="both",
         no_defender=False, remove=False, no_elevate=False, files_only=False,
-        force_folder=False, folder="",
+        force_folder=False, folder="", version="",
     )
     for key, value in kw.items():
         setattr(ns, key, value)

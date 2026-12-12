@@ -9,7 +9,7 @@ import sys
 import threading
 import time
 
-from . import __version__, core, defender, dnsstore, i18n, netcfg, proxies, proxybridge, region, shortcut
+from . import __version__, compat, core, defender, dnsstore, i18n, netcfg, proxies, proxybridge, region, shortcut
 from .winps import _ps, _ps_quote
 from .i18n import tr
 
@@ -34,6 +34,8 @@ def cmd_status(args) -> int:
     if not installs:
         print(tr('Antigravity не найдена.'))
         return 1
+    # Validate the ~220 MB compatibility core once, not per install.
+    ci = compat.info()
     for inst in installs:
         st = core.check_state(inst.core_path)
         version = core.read_app_version(inst)
@@ -65,6 +67,11 @@ def cmd_status(args) -> int:
                                f"{tr('узел ')}{health['ip']} ({health['host']}): {node}")
         print(hosts_line)
         print(f"{tr('  Прокси-мост: ')}{tr('запущен') if proxybridge.status().get('running') else tr('остановлен')}")
+        compat_line = (f"{tr('  Совместимость ')}{ci['version'] or compat.COMPAT_VERSION}: "
+                       f"{tr('готова') if ci['ok'] else tr('не настроена')}")
+        if ci["error"]:
+            compat_line += f"{tr(' — ')}{ci['error']}"
+        print(compat_line)
         print()
     return 0
 
@@ -109,6 +116,61 @@ def cmd_rollback(args) -> int:
     for d in st.details:
         print(f"  * {d}")
     return 0
+
+
+# ---------------------------------------------------------------------------
+# Compatibility core (2.38 for newer Antigravity builds)
+# ---------------------------------------------------------------------------
+def cmd_compat_status(args) -> int:
+    ci = compat.info()
+    print(f"{tr('Совместимое ядро: ')}{ci['version'] or '?'}")
+    if not ci["ok"]:
+        print(f"{tr('  статус: ')}{tr('НЕ НАСТРОЕНО')}")
+        if ci["error"]:
+            print(f"  {tr('причина: ')}{ci['error']}")
+        print(tr('Импорт: agpatch compat-import <путь к language_server.exe 2.38>'))
+        return 2
+    print(f"{tr('  статус: ')}{tr('ГОТОВО')}")
+    print(f"{tr('  файл: ')}{ci['path']}")
+    print(f"{tr('  версия: ')}{ci['version']}{tr('; состояние: ')}{ci['state']}")
+    print(f"  SHA-256: {ci['sha256']}")
+    print(f"{tr('  импортировано: ')}{ci['imported_at']}")
+    inst = _pick_install(args.path)
+    if inst:
+        st = core.check_state(inst.core_path)
+        needed = st.state == "unknown"
+        print(f"{tr('  установленное ядро: ')}{st.state}"
+              f"{tr('; подмена нужна: ')}{tr('да') if needed else tr('нет')}")
+        if st.error:
+            print(f"  {tr('ошибка: ')}{st.error}")
+    return 0
+
+
+def cmd_compat_import(args) -> int:
+    result = compat.import_file(args.path, getattr(args, "version", "") or "")
+    if not result["ok"]:
+        print(f"{tr('ОШИБКА: ')}{result['error']}")
+        return 1
+    print(tr('Совместимая версия импортирована.'))
+    for detail in result.get("details", []):
+        print(f"  * {detail}")
+    return 0
+
+
+def cmd_compat_install(args) -> int:
+    inst = _pick_install(args.path)
+    if not inst:
+        print(tr('Antigravity не найдена.'))
+        return 1
+    core.ensure_app_closed(inst)
+    result = compat.install(inst)
+    if result["error"]:
+        print(f"{tr('ОШИБКА: ')}{result['error']}")
+        return 1
+    print(f"{tr('Действие: ')}{result['action']}{tr(' | состояние: ')}{result['state']}")
+    for detail in result.get("details", []):
+        print(f"  * {detail}")
+    return 0 if result["action"] in ("compat-patched", "compat-none") else 1
 
 
 # ---------------------------------------------------------------------------
@@ -992,6 +1054,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("status").set_defaults(func=cmd_status)
     s = sub.add_parser("apply"); s.add_argument("-f", "--force", action="store_true"); s.set_defaults(func=cmd_apply)
     sub.add_parser("rollback").set_defaults(func=cmd_rollback)
+    sub.add_parser("compat-status").set_defaults(func=cmd_compat_status)
+    s = sub.add_parser("compat-import"); s.add_argument("path")
+    s.add_argument("--version", default=""); s.set_defaults(func=cmd_compat_import)
+    sub.add_parser("compat-install").set_defaults(func=cmd_compat_install)
     s = sub.add_parser("check-run"); s.add_argument("--proxy", default=""); s.add_argument("--no-proxy", action="store_true")
     s.add_argument("--no-defender", action="store_true"); s.add_argument("--vpn-only", action="store_true")
     s.set_defaults(func=cmd_check_run)

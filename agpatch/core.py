@@ -569,6 +569,25 @@ def ensure_patched(install: Install, close_app: bool = True, force: bool = False
         log(f"{tr('ensure_patched: ошибка чтения ')}{path}: {ps.error}")
         return result
 
+    # Newer Antigravity builds (2.40+) have no client-side gate, so there is
+    # no signature to patch.  If the user has imported the last patchable core
+    # (2.38), swap it in here and patch that instead of giving up.
+    compat_result = None
+    if ps.state == "unknown":
+        from . import compat
+        if compat.available():
+            if close_app:
+                result["closed"] = ensure_app_closed(install)
+            compat_result = compat.install(install)
+            result["details"].extend(compat_result.get("details", []))
+            if compat_result.get("error"):
+                result["error"] = compat_result["error"]
+            changed = True
+            result["changed"] = True
+            ps = check_state(path)
+            log(f"{tr('compat: подмена ядра: ')}{compat_result['action']} "
+                f"{tr('состояние ')}{ps.state}")
+
     if ps.state == "unpatched":
         if close_app:
             result["closed"] = ensure_app_closed(install)
@@ -584,6 +603,10 @@ def ensure_patched(install: Install, close_app: bool = True, force: bool = False
         result["action"] = "unsupported"
     else:
         result["action"] = "ambiguous"
+
+    if compat_result is not None:
+        result["action"] = ("compat-patched" if ps.state == "patched"
+                            else "compat-failed")
 
     sha = previous.get("sha256", "")
     if (changed or not sha) and ps.state in ("patched", "unpatched"):

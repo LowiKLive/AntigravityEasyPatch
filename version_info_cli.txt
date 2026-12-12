@@ -1,0 +1,29 @@
+# PyInstaller version resource for the console CLI build.
+# Keep in sync with agpatch/__init__.py.__version__ (1.5.8).
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 5, 8, 0),
+    prodvers=(1, 5, 8, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable('040904B0', [
+        StringStruct('CompanyName', 'LowiK'),
+        StringStruct('FileDescription', 'Antigravity Easy Patch (CLI) - regional block patcher and launcher'),
+        StringStruct('FileVersion', '1.5.8'),
+        StringStruct('InternalName', 'agpatch'),
+        StringStruct('LegalCopyright', 'Copyright (c) 2026 LowiK'),
+        StringStruct('OriginalFilename', 'agpatch.exe'),
+        StringStruct('ProductName', 'Antigravity Easy Patch'),
+        StringStruct('ProductVersion', '1.5.8')
+      ])
+    ]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)

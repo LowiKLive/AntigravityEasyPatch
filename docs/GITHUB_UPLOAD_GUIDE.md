@@ -22,14 +22,15 @@
 
 ### Папки (но без `__pycache__` внутри!)
 
-**`agpatch\`** — 17 файлов:
-`__init__.py`, `cli.py`, `core.py`, `data.py`, `defender.py`, `dnsstore.py`,
+**`agpatch\`** — 18 файлов:
+`__init__.py`, `cli.py`, `compat.py`, `core.py`, `data.py`, `defender.py`, `dnsstore.py`,
 `dnstest.py`, `gui.py`, `i18n.py`, `netcfg.py`, `phrases.py`, `proxies.py`,
 `proxybridge.py`, `region.py`, `settings.py`, `shortcut.py`, `winps.py`.
 
-**`docs\`** — 7 файлов:
+**`docs\`** — 8 файлов:
 `ANTIVIRUS_FP.md`, `DNS_REFERENCE.md`, `RELEASE_CHECKLIST.md`,
-`RELEASE_NOTES_v1.5.7.md`, `THIRD_PARTY_NOTICES.md`, `GITHUB_UPLOAD_GUIDE.md`, `SIGNING.md`.
+`RELEASE_NOTES_v1.5.7.md`, `RELEASE_NOTES_v1.5.8.md`, `THIRD_PARTY_NOTICES.md`,
+`GITHUB_UPLOAD_GUIDE.md`, `SIGNING.md`.
 
 **`tools\`** — 13 файлов:
 `check_socks.py`, `check_zapret.py`, `compare_zapret.py`, `dns-matrix.json`,
@@ -60,7 +61,7 @@ __pycache__/
 
 `build\`, `dist\`, `__pycache__\` (включая вложенные), все `*.exe`, папку `.git\`, любые VBS, временные файлы.
 
-Commit message: `Initial import v1.5.7`.
+Commit message: `Release v1.5.8: button outlines in both themes`.
 
 ## 3. Проверка после загрузки
 
@@ -73,25 +74,25 @@ Commit message: `Initial import v1.5.7`.
 ## 4. GitHub Release
 
 `Releases → Draft a new release`:
-- Tag: `v1.5.7`
-- Title: `antigravity-easy-patch v1.5.7`
-- Body: взять из `docs/RELEASE_NOTES_v1.5.7.md`
+- Tag: `v1.5.8`
+- Title: `antigravity-easy-patch v1.5.8`
+- Body: взять из `docs/RELEASE_NOTES_v1.5.8.md`
 
 Assets (4 файла из `antigravity-easy-patch-releases`):
-1. `AntigravityEasyPatch-v1.5.7.exe`
-2. `agpatch-v1.5.7.exe`
+1. `AntigravityEasyPatch-v1.5.8.exe`
+2. `agpatch-v1.5.8.exe`
 3. `launch-antigravity-rf.vbs`
-4. `SHA256SUMS-v1.5.7.txt`
+4. `SHA256SUMS-v1.5.8.txt`
 
 ## 5. Итог
 
 Проверь хеши перед публикацией:
 
 ```powershell
-Get-FileHash AntigravityEasyPatch-v1.5.7.exe -Algorithm SHA256
-Get-FileHash agpatch-v1.5.7.exe -Algorithm SHA256
+Get-FileHash AntigravityEasyPatch-v1.5.8.exe -Algorithm SHA256
+Get-FileHash agpatch-v1.5.8.exe -Algorithm SHA256
 ```
 
 Ожидается:
-- GUI `7e328fa3bb4a2e14072bbb79d5dd352b9e4e5f71d91ef2b74afdcf29d4985bf8`
-- CLI `90a1c6ea2a9218bbcea2f750e834242843b8536aeb2496debbcce5e78f6313f7`
+- GUI `d4030c6e4fa78a8c0b56db74a9e886d11711c3cad7db439c94d33ba50947ceba`
+- CLI `0eddfa384edd5010748453156f4aee15b02083a73ece0a891a8b63c9fdc6ef26`
