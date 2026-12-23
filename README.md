@@ -115,8 +115,6 @@ SUBSCRIPTION_REQUIRED (#3501)
 
 Сейчас полностью рабочий вариант — **`pereval.top`** (`153.80.200.170`, DoH `https://free.pereval.top/dns-query`, DoT `free.pereval.top`): проверено 26.11.2026, все обязательные домены подменяются на адрес SNI-прокси (без VPN обычно `162.35.51.217`; с другим выходом, например через VPN, может быть другой узел — проверяется по TLS), TLS валиден. Он стоит первым в списке и выбирается автоматически, если живой.
 
-Откат возвращает `hosts` и удаляет все созданные NRPT-правила. Список эндпоинтов — в [`docs/DNS_REFERENCE.md`](docs/DNS_REFERENCE.md).
-
 ### Свой SOCKS5 (fallback)
 Если ни один DNS-резолвер не прошёл TLS-проверку, можно запустить Antigravity через свой SOCKS5-прокси. Учётные данные не встраиваются в exe: добавляйте свои SOCKS5-прокси командами `proxy-add`/`proxy-remove`, кнопкой «Импорт SOCKS5» (публичный хаб proxy.lowik.watch) или через GUI (кнопка «Прокси / запуск через прокси…»). Запуск:
 
@@ -207,9 +205,6 @@ agpatch.exe export-vbs --dir DIR      портативный VBS без личн
 
 1. Windows Security → **Virus & threat protection** → **Protection history** → у файла **Actions** → **Restore** и **Allow**.
 2. Выполните `agpatch.exe defender-exclude` через CLI (или нажмите кнопку в GUI). Если UAC отменён — добавьте папку в **Exclusions** вручную.
-3. Отправьте файл как false positive в Microsoft: <https://www.microsoft.com/en-us/wdsi/filesubmission>. Готовый текст заявления — в [`docs/ANTIVIRUS_FP.md`](docs/ANTIVIRUS_FP.md).
-
-Цифровая подпись Authenticode пока не добавлена: для неё нужен code-signing сертификат. Планируется подпись через SignPath (бесплатно для open-source) — см. [`docs/SIGNING.md`](docs/SIGNING.md). Это единственный способ полностью убрать такие ложные срабатывания и предупреждения SmartScreen.
 
 Актуальные SHA-256 не дублируются здесь вручную: для каждой версии они лежат в ассетах
 GitHub Releases (`SHA256SUMS-vX.Y.Z.txt`) и в описании релиза. Сверка скачанного файла:
