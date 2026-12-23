@@ -1,0 +1,3 @@
+# Build dependencies
+pyinstaller>=6.0
+aioquic>=1.0
